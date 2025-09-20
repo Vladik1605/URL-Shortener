@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+        
+        html[data-theme="dark"] body {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        }
+        
+        .header-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 12px;
+            z-index: 1000;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .language-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            backdrop-filter: blur(10px);
+        }
+        
+        .theme-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #28a745;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logout-btn {
+            background: rgba(220, 53, 69, 0.9);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        html[data-theme="dark"] .container {
+            background: rgba(44, 62, 80, 0.95);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        
+        html[data-theme="dark"] h1 {
+            color: white;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        input[type="url"] {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        input[type="url"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        html[data-theme="dark"] input[type="url"] {
+            background: #2c3e50;
+            border-color: #34495e;
+            color: white;
+        }
+        
+        .shorten-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .shorten-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        html[data-theme="dark"] #result {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: #34495e;
+        }
+        
+        .result-link {
+            color: #667eea;
+            font-weight: 600;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        
+        html[data-theme="dark"] .result-link {
+            color: #fff;
+        }
+        
+        .result-link:hover {
+            text-decoration: underline;
+        }
+        
+        .error {
+            color: #dc3545;
+            background: rgba(220, 53, 69, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            
+            .header-buttons {
+                top: 10px;
+                right: 10px;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            
+            .btn {
+                padding: 10px 15px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-buttons">
+        {{if eq lang "ru"}}
+            <a href="/change-language?lang=en" class="btn language-btn">English</a>
+        {{else}}
+            <a href="/change-language?lang=ru" class="btn language-btn">Русский</a>
+        {{end}}
+        
+        <button class="btn theme-btn" onclick="toggleTheme()" id="themeButton">
+            {{theme_dark}}
+        </button>
+        
+        <a href="/logout" class="btn logout-btn">{{logout}}</a>
+    </div>
+
+    <div class="container">
+        <h1>{{title}}</h1>
+        
+        <div class="input-group">
+            <input type="url" placeholder="{{placeholder}}" id="longUrl" autocomplete="off">
+        </div>
+        
+        <button class="shorten-btn" onclick="shortenUrl()">{{button}}</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+    function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme); 
+        try { localStorage.setItem('theme', theme); } catch (e) {}
+        updateThemeButton(theme);
+    }
+
+
+    async function toggleTheme() {
+        const cur = (document.documentElement.getAttribute('data-theme') || 'light').toLowerCase();
+        const next = cur === 'light' ? 'dark' : 'light';
+
+        applyTheme(next);
+
+        try {
+            const resp = await fetch('/api/theme/toggle', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                body: JSON.stringify({}) 
+            });
+            if (!resp.ok) {
+                console.warn('theme toggle failed:', resp.status);
+                return;
+            }
+
+            const data = await resp.json();
+            const serverTheme = (data.Theme || next).toString().toLowerCase();
+            applyTheme(serverTheme); 
+        } catch (err) {
+            console.warn('theme toggle request error:', err);
+        }
+    }
+
+    function updateThemeButton(theme) {
+        const button = document.getElementById('themeButton');
+        if (!button) return;
+        const darkLabel = button.dataset.dark || 'Light';
+        const lightLabel = button.dataset.light || 'Dark';
+        button.textContent = theme === 'dark' ? darkLabel : lightLabel;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedTheme = (localStorage.getItem('theme') || 'light').toLowerCase();
+        document.documentElement.setAttribute('data-theme', savedTheme); 
+        updateThemeButton(savedTheme);
+        const input = document.getElementById('longUrl');
+        if (input) input.focus();
+    });
+
+    
+
+
+    async function shortenUrl() {
+        const longUrl = document.getElementById('longUrl').value.trim();
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = '';
+
+        if (!longUrl) {
+            resultDiv.innerHTML = '<div class="error">Пожалуйста, введите ссылку</div>';
+            return;
+        }
+
+        try {
+            let response = await fetch('/api/v1/shorten', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: JSON.stringify({ url: longUrl })
+            });
+
+            if (response.status === 401) {
+                // const username = prompt('Требуется авторизация. Введите email:');
+                // if (!username) return;
+                // const password = prompt('Введите пароль:');
+                // if (!password) return;
+
+                // const token = btoa(`${username}:${password}`);
+
+                response = await fetch('/api/v1/shorten', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Basic ' + token
+                    },
+                    body: JSON.stringify({ url: longUrl })
+                });
+            }
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(errorText || 'Ошибка сервера');
+            }
+
+            const data = await response.json();
+            
+            resultDiv.innerHTML = `
+                <div style="margin-bottom: 10px; color: var(--text-color);">Короткая ссылка:</div>
+                <a href="${data.shorten_url}" class="result-link" target="_blank" rel="noopener">
+                    ${data.shorten_url}
+                </a>
+                <div style="margin-top: 15px;">
+                    <button onclick="copyToClipboard('${data.shorten_url}')" class="btn" style="background: #28a745; color: white; padding: 8px 16px;">
+                        Копировать
+                    </button>
+                </div>
+            `;
+
+        } catch (err) {
+            resultDiv.innerHTML = `<div class="error">Ошибка: ${err.message}</div>`;
+        }
+    }
+
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Ссылка скопирована в буфер обмена!');
+        });
+    }
+
+    // Обработка нажатия Enter
+    document.getElementById('longUrl').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            shortenUrl();
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+:root {
+    --bg-color: #1a1a1a;
+    --text-color: #ffffff;
+    --primary-color: #8a2be2;
+    --secondary-color: #9370db;
+    --input-bg: #2d2d2d;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.theme-btn {
+    background: var(--primary-color);
+    color: white;
+}

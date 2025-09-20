@@ -1,0 +1,10 @@
+{
+    "title": "URL Shortener",
+    "placeholder": "Enter long URL", 
+    "button": "Shorten",
+    "success": "URL shortened successfully!",
+    "error": "Error",
+    "logout":  "Logout",
+    "theme_light": "Light theme",
+    "theme_dark": "Dark theme"
+}
