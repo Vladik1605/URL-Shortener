@@ -23,3 +23,5 @@ config.local.yaml
 # Исключаем логи
 *.log
 /logs/
+
+UserStorage.json
