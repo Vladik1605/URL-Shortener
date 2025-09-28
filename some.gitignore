@@ -1,0 +1,25 @@
+# Исключаем бинарные файлы
+/bin/
+/url-shortener
+
+# Исключаем файлы IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Исключаем кэши и временные файлы
+/go.mod
+/go.sum
+/tmp/
+/coverage.out
+
+# Исключаем конфиги с секретами
+.env
+config.local.yaml
+*.key
+*.pem
+
+# Исключаем логи
+*.log
+/logs/

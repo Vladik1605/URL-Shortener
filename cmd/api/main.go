@@ -61,6 +61,7 @@ func main() {
 	go func() {
 		http.ListenAndServe(":8081", ApiRouter)
 	}()
+	//http.HandleFunc("/", enableCORS(handler.Redirect))
 
 	log.Println("Server starting on :443...")
 	log.Fatal(http.ListenAndServeTLS(":443", "cert.pem", "key.pem", r))
