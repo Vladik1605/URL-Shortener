@@ -8,6 +8,7 @@ import (
 	"log"
 	"net/http"
 	"net/http/pprof"
+	"os"
 )
 
 func enableCORS(next http.HandlerFunc) http.HandlerFunc {
@@ -27,6 +28,10 @@ func enableCORS(next http.HandlerFunc) http.HandlerFunc {
 
 func main() {
 
+	httpsPort:=getEnv("HTTPS_PORT", "443")
+	apiPort:=getEnv("API_PORT", "8081")
+
+
 	if err := i18n.LoadTranslation(); err != nil {
 		log.Fatal("Failed to load translations:", err)
 	}
@@ -35,7 +40,7 @@ func main() {
 	if err := userStorage.Load(); err != nil {
 		log.Fatal("Failed to load users:", err)
 	}
-	svc := service.NewService("https://localhost:443", store)
+	svc := service.NewService("https://localhost:"+httpsPort, store)
 	userSrc := service.NewUserService(userStorage)
 	handler := handlers.NewHandler(svc, userSrc)
 
@@ -59,10 +64,19 @@ func main() {
 	ApiRouter := http.NewServeMux()
 	ApiRouter.HandleFunc("/api/v1/info", enableCORS(handler.TimeHandler))
 	go func() {
-		http.ListenAndServe(":8081", ApiRouter)
+		http.ListenAndServe(":"+apiPort, ApiRouter)
 	}()
 	//http.HandleFunc("/", enableCORS(handler.Redirect))
 
-	log.Println("Server starting on :443...")
-	log.Fatal(http.ListenAndServeTLS(":443", "cert.pem", "key.pem", r))
+	log.Println("Server starting on :"+httpsPort+"...")
+	log.Fatal(http.ListenAndServeTLS(":"+httpsPort, "cert.pem", "key.pem", r))
+}
+
+
+
+func getEnv(env, defaultVal string) string{
+	if v:=os.Getenv(env); v!=""{
+		return v
+	}
+	return defaultVal
 }
